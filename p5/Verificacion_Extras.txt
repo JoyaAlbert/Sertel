@@ -1,0 +1,8 @@
+URLs (GET y POST) e histórico exigen sesión.
+Formulario: campos vacíos, código inválido o largo, URL incompleta y esquemas incorrectos se rechazan sin insertar.
+Formulario: enlace creado, listado y redirección verificados. Ejemplo conservado: ClasePython2
+Código duplicado: muestra error y conserva la URL original.
+Histórico: HTTP 200, veinte temperaturas con fechas, valores, barras y botón Actualizar.
+Estados vacíos de ambas páginas comprobados con conexión simulada, sin borrar datos.
+Después de salir, las dos páginas vuelven a exigir login.
+RESULTADO: formulario de URLs e histórico comprobados; no se han añadido alertas.

@@ -190,4 +190,24 @@ Revisión realizada el 14 de diciembre de 2026:
 
 Evidencia funcional: `Verificacion_P13.txt`. La carpeta `p5` se guarda en un commit propio en la rama `main` del repositorio [JoyaAlbert/Sertel](https://github.com/JoyaAlbert/Sertel/tree/main/p5). La memoria y la guía de presentación de Obsidian incluyen los pasos de la revisión.
 
-Los puntos 1 a 13 de la lista de trabajo están completos. Quedan las mejoras adicionales que se decidan realizar y confirmar en el aula virtual la fecha y el formato de entrega.
+Los puntos 1 a 13 de la lista de trabajo están completos. Las dos mejoras adicionales realizadas se describen a continuación. Queda confirmar en el aula virtual la fecha y el formato de entrega.
+
+## Dos mejoras adicionales (punto 14)
+
+Se han añadido **URLs** e **Histórico** al menú, conservando el estilo del esqueleto. Ambas páginas exigen login (`administrador` / `admin`). No se han añadido alertas ni librerías nuevas.
+
+### Añadir URLs desde la web
+
+Entrar en `http://localhost:5000/urls`, escribir un código de 1 a 30 letras o números y una dirección completa que empiece por `http://` o `https://`, y pulsar **Guardar enlace**. La página muestra el listado y un enlace corto para abrir cada destino.
+
+La misma ruta `/urls` muestra el formulario con GET y guarda con POST. Los campos incorrectos muestran un mensaje y no se insertan. Si el código ya existe, se conserva su destino y se pide elegir otro código. Los campos se mantienen para poder corregirlos.
+
+Para que Flask pueda guardar los enlaces se ha ampliado el permiso de `adroom` sobre `urls` a SELECT e INSERT en `config/setup_urls.sql`, ya ejecutado en la máquina virtual.
+
+### Histórico de temperatura
+
+Entrar en `http://localhost:5000/historico`. Se muestran las últimas 20 temperaturas, de la más reciente a la más antigua, con fecha, valor y una barra HTML `meter`. **Actualizar** vuelve a consultar los datos. No hay JavaScript nuevo ni un sistema de gráficos adicional.
+
+Se utiliza la tabla `sensors` existente con `WHERE nombre='temperature' ORDER BY time DESC LIMIT 20`. Si aún no hay datos, se muestra un mensaje en vez de una tabla vacía sin explicación.
+
+Se han probado el alta, el listado y la redirección de enlaces, los duplicados, los campos incorrectos, las veinte lecturas, la actualización en el navegador, los estados vacíos mediante una conexión simulada y el acceso antes y después de cerrar sesión. Evidencia: `Verificacion_Extras.txt`. Word y guía de Obsidian ampliados con estas mejoras.

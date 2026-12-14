@@ -6,7 +6,7 @@ CREATE TABLE IF NOT EXISTS urls (
     url VARCHAR(2048) NOT NULL
 );
 
-GRANT SELECT ON iroom.urls TO 'adroom'@'localhost';
+GRANT SELECT, INSERT ON iroom.urls TO 'adroom'@'localhost';
 
 -- Ejemplos para probar el acortador. No se sobrescriben códigos existentes.
 INSERT IGNORE INTO urls(codigo, url) VALUES

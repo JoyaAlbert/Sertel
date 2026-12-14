@@ -1,0 +1,31 @@
+{% extends "layout.html" %}
+{% block body %}
+<div class="extra">
+  <h2>Acortar una URL</h2>
+  {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+  <form method="post">
+    <p>
+      <label for="codigo">Código: letras y números, sin espacios (máximo 30)</label><br>
+      <input id="codigo" name="codigo" value="{{ codigo }}" required maxlength="30" pattern="[A-Za-z0-9]+">
+    </p>
+    <p>
+      <label for="url">Dirección completa (http:// o https://)</label><br>
+      <input id="url" name="url" type="url" value="{{ url }}" required maxlength="2048">
+    </p>
+    <button type="submit">Guardar enlace</button>
+  </form>
+
+  <h2>Enlaces guardados</h2>
+  <table>
+    <tr><th scope="col">Enlace corto</th><th scope="col">Destino</th></tr>
+    {% for codigo, destino in enlaces %}
+    <tr>
+      <td><a href="{{ url_for('recortar_url', codigo=codigo) }}">/URL/{{ codigo }}</a></td>
+      <td>{{ destino }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="2">Todavía no hay enlaces. Añade el primero con el formulario.</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

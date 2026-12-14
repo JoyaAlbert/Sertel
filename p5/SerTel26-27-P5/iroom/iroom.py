@@ -3,6 +3,8 @@
 
 from flask import Flask, url_for, session, render_template, Response, request, flash, redirect, stream_with_context, jsonify
 from flaskext.mysql import MySQL
+from pymysql.err import IntegrityError
+from urllib.parse import urlsplit
 import json
 import time
 
@@ -132,6 +134,63 @@ def recortar_url(codigo):
     if fila is None:
         return redirect(url_for('main'))
     return redirect(fila[0])
+
+
+@app.route('/urls', methods=['GET', 'POST'])
+def urls():
+    if not session.get('logged_in'):
+        return redirect(url_for('login'))
+    error = None
+    codigo = request.form.get('codigo', '').strip()
+    url = request.form.get('url', '').strip()
+    if request.method == 'POST':
+        if not codigo.isascii() or not codigo.isalnum() or len(codigo) > 30:
+            error = 'El código debe tener entre 1 y 30 letras o números, sin espacios.'
+        else:
+            try:
+                destino = urlsplit(url)
+                if destino.scheme not in ('http', 'https') or not destino.hostname or len(url) > 2048:
+                    error = 'Introduce una dirección completa que empiece por http:// o https://.'
+            except ValueError:
+                error = 'La dirección no es válida.'
+        if error is None:
+            conn = mysql.connect()
+            cursor = conn.cursor()
+            try:
+                cursor.execute('INSERT INTO urls(codigo, url) VALUES (%s, %s)', (codigo, url))
+                conn.commit()
+            except IntegrityError:
+                error = 'Ese código ya existe. Elige otro.'
+            finally:
+                cursor.close()
+                conn.close()
+            if error is None:
+                flash('Enlace guardado')
+                return redirect(url_for('urls'))
+    conn = mysql.connect()
+    cursor = conn.cursor()
+    try:
+        cursor.execute('SELECT codigo, url FROM urls ORDER BY codigo')
+        enlaces = cursor.fetchall()
+    finally:
+        cursor.close()
+        conn.close()
+    return render_template('urls.html', enlaces=enlaces, error=error, codigo=codigo, url=url)
+
+
+@app.route('/historico')
+def historico():
+    if not session.get('logged_in'):
+        return redirect(url_for('login'))
+    conn = mysql.connect()
+    cursor = conn.cursor()
+    try:
+        cursor.execute("SELECT time, valor FROM sensors WHERE nombre='temperature' ORDER BY time DESC LIMIT 20")
+        lecturas = cursor.fetchall()
+    finally:
+        cursor.close()
+        conn.close()
+    return render_template('historico.html', lecturas=lecturas)
 
 
 if __name__ == '__main__':

@@ -1,0 +1,20 @@
+{% extends "layout.html" %}
+{% block body %}
+<div class="extra">
+  <h2>Histórico de temperatura</h2>
+  <p>Últimas 20 lecturas guardadas, de la más reciente a la más antigua.</p>
+  <form method="get"><button type="submit">Actualizar</button></form>
+  <table>
+    <tr><th scope="col">Fecha y hora</th><th scope="col">°C</th><th scope="col">Nivel</th></tr>
+    {% for fecha, valor in lecturas %}
+    <tr>
+      <td>{{ fecha.strftime('%d/%m/%Y %H:%M:%S') }}</td>
+      <td>{{ valor }}</td>
+      <td><meter min="0" max="50" value="{{ valor }}" aria-label="Temperatura: {{ valor }} grados"></meter></td>
+    </tr>
+    {% else %}
+    <tr><td colspan="3">Todavía no hay lecturas de temperatura.</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

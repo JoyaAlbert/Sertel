@@ -71,3 +71,29 @@ div#actuadores{
 	margin-right: auto;
 }
 
+
+/* Formulario de URLs e histórico: mismo estilo del esqueleto. */
+.extra {
+    background: white;
+    padding: 1em;
+}
+.extra input {
+    width: 100%;
+    box-sizing: border-box;
+}
+.extra h2, .extra table {
+    margin-top: 1em;
+}
+.extra table {
+    width: 100%;
+    border-collapse: collapse;
+    overflow-wrap: anywhere;
+}
+.extra th, .extra td {
+    border: 1px solid #ccc;
+    padding: 0.4em;
+    text-align: left;
+}
+.extra .error {
+    color: #a00000;
+}
