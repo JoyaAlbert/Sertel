@@ -1,0 +1,30 @@
+{% extends "layout.html" %}
+{% block body %}
+<div id="sensores">
+  <h2>Sensores</h2>
+
+  <p>Temperatura: <span id="temperatura-valor">Esperando...</span> °C</p>
+  <meter aria-label="Temperatura" id="temperatura" value="0" min="0" max="50" low="18" high="26"></meter>
+
+  <p>Humedad: <span id="humedad-valor">Esperando...</span> %</p>
+  <meter aria-label="Humedad" id="humedad" value="0" min="0" max="100"></meter>
+
+  <p>Luz: <span id="luz-valor">Esperando...</span></p>
+  <meter aria-label="Luz" id="luz" value="0" min="0" max="100"></meter>
+
+  <p>Sonido: <span id="sonido-valor">Esperando...</span></p>
+  <meter aria-label="Sonido" id="sonido" value="0" min="0" max="100"></meter>
+
+  <p>Movimiento: <span id="movimiento-valor">Esperando...</span></p>
+  <meter aria-label="Movimiento" id="movimiento" value="0" min="0" max="1"></meter>
+</div>
+
+<script>
+  var sse = new EventSource('/update_sensor');
+  sse.onmessage = function(event) {
+    var sensor = JSON.parse(event.data);
+    document.getElementById(sensor.tipo + '-valor').textContent = sensor.valor;
+    document.getElementById(sensor.tipo).value = sensor.valor;
+  };
+</script>
+{% endblock %}

@@ -1,0 +1,8 @@
+Sin sesión: sensores, SSE, iluminación y setcolor redirigen al login (302).
+Usuario incorrecto, contraseña incorrecta y formularios incompletos: acceso rechazado sin errores del servidor.
+Con sesión válida: sensores e iluminación accesibles (200) y SSE entrega datos (200).
+Setcolor exige sesión; tras entrar devuelve 501 porque el control del color sigue pendiente del punto 11.
+Después de salir: las cuatro rutas protegidas vuelven a exigir login.
+Una cookie de sesión inválida no permite acceder.
+Inicio, formulario de login y CSS siguen accesibles sin sesión.
+RESULTADO: punto 10 comprobado satisfactoriamente.

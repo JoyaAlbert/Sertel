@@ -1,0 +1,6 @@
+Sin sesión: /sensors y /update_sensor redirigen al login.
+Login correcto: página de sensores con los cinco indicadores.
+Dos conexiones SSE independientes reciben los cinco valores iniciales.
+Primeros valores: [{"tipo": "temperatura", "valor": 20}, {"tipo": "humedad", "valor": 47}, {"tipo": "luz", "valor": 8}, {"tipo": "sonido", "valor": 24}, {"tipo": "movimiento", "valor": 0}]
+La misma conexión sigue recibiendo cambios: {"tipo": "temperatura", "valor": 19}
+Navegador: comprobados números y barras de los cinco sensores y cambios sin recargar.
