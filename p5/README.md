@@ -27,7 +27,6 @@ El código proporcionado es un esqueleto pendiente de completar según el enunci
 - Proyecto: `/home/alberto/p5/SerTel26-27-P5/`.
 - Base de datos reutilizada de la P4: `iroom`; tabla añadida para la P5: `sensors`.
 - Usuario de la P5: `adroom@localhost`, con permisos de lectura y modificación de registros de `sensors`.
-- SQL de preparación: `SerTel26-27-P5/iroom/config/setup_p5.sql`.
 - Variable `IROOM_SETTINGS` añadida a `~/.bashrc` en la máquina virtual y apuntando a `/home/alberto/p5/SerTel26-27-P5/iroom/config/iroom.cfg`.
 - La copia de configuración de la máquina virtual tiene una clave de sesión aleatoria y permisos `600`.
 
@@ -89,13 +88,6 @@ Para consultar las lecturas desde phpMyAdmin, con el usuario de la P4, seleccion
 SELECT * FROM sensors ORDER BY time DESC LIMIT 20;
 ```
 
-Pruebas del puente, desde la raíz del proyecto en la máquina virtual:
-
-```bash
-cd ~/p5/SerTel26-27-P5
-~/p5/.venv/bin/python -m unittest discover -s test -p 'test_*.py' -v
-```
-
 Han pasado nueve pruebas automáticas. También se ha comprobado el funcionamiento con el emulador y MySQL reales, la detección de cambios RGB desde otra conexión y la conservación del historial al reiniciar.
 
 ## Validación del puente (punto 8)
@@ -153,13 +145,13 @@ Para probarlo: entrar con `administrador` / `admin` en `http://localhost:5000/lo
 grep -aE 'Color |PUT /(red|green|blue)/' ~/p5/emulador.log | tail -n 15
 ```
 
-En las pruebas se detectó que dos colores guardados en el mismo segundo podían empatar en `time`. Se ha ejecutado `iroom/config/setup_color.sql` para dar precisión de microsegundos al mismo campo (`TIMESTAMP(6)`). Se comprobaron los 8.005 registros previos y todos se conservaron. Se mantiene la misma estructura de tres columnas.
+En las pruebas se detectó que dos colores guardados en el mismo segundo podían empatar en `time`. Se ha ajustado mediante SQL la precisión del mismo campo a microsegundos (`TIMESTAMP(6)`). Se comprobaron los 8.005 registros previos y todos se conservaron. Se mantiene la misma estructura de tres columnas.
 
 ## Acortador de URLs (punto 12)
 
 Se ha añadido la ruta `/URL/<codigo>`, protegida por login. Consulta la tabla `urls` y redirige a la URL guardada. Si el código no existe, vuelve al inicio. No se han añadido formularios ni cambiado el menú del esqueleto: las direcciones se introducen por SQL.
 
-La tabla y los ejemplos se preparan con `iroom/config/setup_urls.sql`, ejecutado como administrador de MariaDB. El usuario `adroom` solo necesita SELECT sobre esta tabla; `codigo` es la clave primaria y `url` contiene el destino. Ejemplos ya creados:
+La tabla y los ejemplos se han creado mediante SQL como administrador de MariaDB. El usuario `adroom` solo necesita SELECT sobre esta tabla; `codigo` es la clave primaria y `url` contiene el destino. Ejemplos ya creados:
 
 - `http://localhost:5000/URL/Python` → `https://www.python.org/`
 - `http://localhost:5000/URL/Flask` → `https://flask.palletsprojects.com/`
@@ -202,7 +194,7 @@ Entrar en `http://localhost:5000/urls`, escribir un código de 1 a 30 letras o n
 
 La misma ruta `/urls` muestra el formulario con GET y guarda con POST. Los campos incorrectos muestran un mensaje y no se insertan. Si el código ya existe, se conserva su destino y se pide elegir otro código. Los campos se mantienen para poder corregirlos.
 
-Para que Flask pueda guardar los enlaces se ha ampliado el permiso de `adroom` sobre `urls` a SELECT e INSERT en `config/setup_urls.sql`, ya ejecutado en la máquina virtual.
+Para que Flask pueda guardar los enlaces se ha ampliado el permiso de `adroom` sobre `urls` a SELECT e INSERT mediante SQL en la máquina virtual.
 
 ### Histórico de temperatura
 
