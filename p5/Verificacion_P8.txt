@@ -1,9 +1,0 @@
-Verificación P5 — punto 8: 2026-12-14T14:54:59.696735+00:00
-Emulador arrancado, PID: 2465
-Sensores -> MySQL: CORRECTO. Registros antes: 1575 ; después: 1588
-Conservación de registros anteriores: CORRECTA.
-MySQL -> emulador: CORRECTO. {'red': 16, 'green': 17, 'blue': 17}
-Confirmados tres envíos PUT y tres respuestas HTTP 200 en el emulador.
-Colores anteriores restaurados y sincronizados: {'red': 255, 'green': 0, 'blue': 0}
-Puente activo; PID: 2467
-RESULTADO: punto 8 comprobado satisfactoriamente.
